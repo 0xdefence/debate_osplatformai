@@ -1,0 +1,43 @@
+# topics/motions.yaml
+
+motions:
+  - id: hard_problem
+    text: "The hard problem of consciousness — why there is something it is like to have experiences — cannot be dissolved by any functional, physical, or computational account."
+    splits: [dennett, chalmers, rorty, nagel, tegmark, pyrrhon]   # all 6 disagree
+
+  - id: agi_patienthood
+    text: "A sufficiently advanced AI system that passes every behavioural test for sentience is, for all morally relevant purposes, a moral patient deserving legal consideration."
+    splits: [dennett, chalmers, nagel, tegmark]
+
+  - id: simulation
+    text: "The simulation hypothesis — that we inhabit a computational substrate running our universe — is empirically equivalent to naive realism and therefore contributes nothing philosophically substantive."
+    splits: [rorty, tegmark, pyrrhon]
+
+  - id: free_will
+    text: "Libertarian free will is an incoherent concept. Compatibilism is the only defensible position — and even it dissolves under pressure."
+    splits: [dennett, rorty, nagel, pyrrhon]
+
+  - id: mathematical_universe
+    text: "The Mathematical Universe Hypothesis — that physical existence and mathematical existence are identical — is the most parsimonious account of why mathematics is so unreasonably effective."
+    splits: [tegmark, dennett, chalmers]
+
+  - id: agi_alignment
+    text: "The AGI alignment problem is a category error. Intelligence, properly understood, does not generate goals — only optimisation processes over reward functions do. There is nothing to 'align'."
+    splits: [tegmark, dennett, rorty]
+
+  - id: panpsychism
+    text: "Panpsychism — the view that consciousness or proto-conscious properties are fundamental features of reality — is a more coherent response to the hard problem than either eliminativism or dualism."
+    splits: [chalmers, nagel, tegmark, dennett]
+
+  - id: language_thought
+    text: "Language does not merely express thought — it constitutes it. There is no pre-linguistic phenomenology worth speaking of."
+    splits: [rorty, nagel, dennett, chalmers]
+
+destabilisers:
+  - "Consider the Chinese Room argument — a system can behave intelligently without understanding anything. Does this change your position?"
+  - "What would you say to a person who had been blind from birth and has never experienced colour? Can they understand what redness is like?"
+  - "If a philosophical zombie — behaviourally indistinguishable from a conscious being but with no inner experience — is conceivable, what follows metaphysically?"
+  - "Chalmers has proposed that panpsychism may be the least bad option. Does this reframe your commitments?"
+  - "Suppose we discover that octopuses have rich phenomenal experience despite radically different neurology. What does this imply for substrate-independence?"
+  - "Imagine a future where we can copy a mind perfectly. Is the copy you? What does this reveal about personal identity and consciousness?"
+  - "Tegmark argues our universe literally is a mathematical object. If that is true, does the hard problem even get started?"

@@ -1,0 +1,55 @@
+# providers.yaml — model routing configuration
+
+defaults:
+  max_tokens: 200
+  temperature: 0.85
+  timeout: 30
+
+providers:
+  anthropic:
+    default_model: claude-sonnet-4-20250514
+    env_key: ANTHROPIC_API_KEY
+    supports_streaming: true
+    supports_json_mode: false      # use tool-calling for structured output
+    rate_limit_rpm: 50
+    fallback: openai
+
+  openai:
+    default_model: gpt-4o
+    env_key: OPENAI_API_KEY
+    supports_streaming: true
+    supports_json_mode: true
+    rate_limit_rpm: 100
+    fallback: null
+
+  gemini:
+    default_model: gemini/gemini-2.0-flash
+    env_key: GEMINI_API_KEY
+    supports_streaming: true
+    supports_json_mode: true
+    rate_limit_rpm: 60
+    fallback: openai
+
+  mistral:
+    default_model: mistral/mistral-large-latest
+    env_key: MISTRAL_API_KEY
+    supports_streaming: true
+    supports_json_mode: true
+    rate_limit_rpm: 60
+    fallback: openai
+
+  ollama:
+    default_model: ollama/llama3:8b
+    env_key: null
+    supports_streaming: true
+    supports_json_mode: false
+    rate_limit_rpm: 999             # local, no limit
+    fallback: null
+    base_url_env: OLLAMA_BASE_URL   # default: http://localhost:11434
+
+# Model aliases — use these in agent YAML files
+aliases:
+  fast: gemini/gemini-2.0-flash       # cheap, fast — for convergence checks
+  smart: claude-sonnet-4-20250514     # best persona consistency
+  local: ollama/llama3:8b             # offline dev
+  synthesis: claude-sonnet-4-20250514 # for the synthesis agent
