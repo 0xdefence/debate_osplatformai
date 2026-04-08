@@ -62,15 +62,26 @@ wscat -c ws://localhost:8000/debates/{id}/live
 
 ## Supported Models
 
-Set `DEFAULT_MODEL` in `.env` or pass `--model` to CLI:
+Routing is configured per alias in [providers.yaml](providers.yaml). Set `DEFAULT_MODEL`
+in `.env` or pass `--model` on the CLI to either an alias name or a fully-qualified
+`provider:model` string.
 
-| Model | String |
-|-------|--------|
-| Claude Sonnet | `claude-sonnet-4-20250514` |
-| GPT-4o | `gpt-4o` |
-| Gemini Flash | `gemini/gemini-2.0-flash` |
-| Mistral Large | `mistral/mistral-large-latest` |
-| Llama 3 (local) | `ollama/llama3:8b` |
+| Alias | Provider | Model | API key env |
+|-------|----------|-------|-------------|
+| `smart` (default) | anthropic | claude-sonnet-4-20250514 | `ANTHROPIC_API_KEY` |
+| `synthesis` | anthropic | claude-sonnet-4-20250514 | `ANTHROPIC_API_KEY` |
+| `fast` | google | gemini-2.0-flash | `GEMINI_API_KEY` |
+| `gpt4o` | openai | gpt-4o | `OPENAI_API_KEY` |
+| `groq-llama` | openai_compatible | llama-3.3-70b-versatile | `GROQ_API_KEY` |
+| `deepseek` | openai_compatible | deepseek-chat | `DEEPSEEK_API_KEY` |
+| `mistral-large` | openai_compatible | mistral-large-latest | `MISTRAL_API_KEY` |
+| `local` | openai_compatible | llama3:8b (Ollama) | — |
+
+Supported providers: `anthropic`, `openai`, `google`, `openai_compatible`. The
+last one accepts any OpenAI-API-compatible endpoint (Groq, DeepSeek, Together,
+OpenRouter, Fireworks, Mistral, Ollama, LM Studio, vLLM, …) — add a new alias
+in `providers.yaml` with `base_url` + `api_key_env`. The router is in-house;
+**no `litellm` dependency**.
 
 ## Philosophers
 
@@ -87,7 +98,7 @@ Set `DEFAULT_MODEL` in `.env` or pass `--model` to CLI:
 
 ```
 engine/
-├── router.py        # ModelRouter — unified LLM interface via LiteLLM
+├── router.py        # ModelRouter — in-house multi-provider LLM dispatcher
 ├── agent.py         # PhilosopherAgent — YAML-loaded persona with belief memory
 ├── debate.py        # DebateEngine — orchestrates full debate lifecycle
 ├── convergence.py   # ConvergenceDetector — embedding-based convergence detection

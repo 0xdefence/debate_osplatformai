@@ -41,8 +41,9 @@ def setup_logging(verbose: bool) -> None:
     )
     # Quieten noisy libraries unless verbose
     if not verbose:
-        logging.getLogger("litellm").setLevel(logging.ERROR)
         logging.getLogger("httpx").setLevel(logging.ERROR)
+        logging.getLogger("anthropic").setLevel(logging.ERROR)
+        logging.getLogger("openai").setLevel(logging.ERROR)
         logging.getLogger("sentence_transformers").setLevel(logging.ERROR)
 
 
